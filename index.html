@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Srihitha</title>
+<meta name="description" content="A little something for your birthday.">
+
+<!-- Fonts: a warm serif for headlines, a clean sans for body -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" id="nav" aria-label="Site sections">
+  <a href="#us" class="nav-pill" data-section="us">us</a>
+  <a href="#her" class="nav-pill" data-section="her">her</a>
+  <a href="#next" class="nav-pill" data-section="next">next</a>
+  <a href="#birthday" class="nav-pill" data-section="birthday">birthday</a>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="us">
+  <div class="hero-media">
+    <!-- PLACEHOLDER: swap for <img src="assets/photos/hero.jpg" alt=""> or a muted looping <video> -->
+    <div class="media-placeholder hero-placeholder" aria-hidden="true">
+      <span>hero photo or video</span>
+    </div>
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow">for her, always</p>
+    <h1 class="hero-title">three years,<br>&amp; everything after</h1>
+    <p class="hero-sub">a story worth keeping</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span>scroll</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ===================== ACT I — TIMELINE ===================== -->
+<p class="section-label">act i — our story</p>
+<ol class="timeline" id="timeline-list">
+  <!-- Timeline entries are injected by js/timeline.js from js/data.js -->
+</ol>
+
+<!-- ===================== ACT II — ABOUT HER ===================== -->
+<section class="about" id="her">
+  <p class="section-label section-label--dark">act ii — you</p>
+  <h2 class="about-title">things I know about you<br><span class="about-title-sub">(that you probably wish I didn't)</span></h2>
+  <ol class="about-list" id="about-list">
+    <!-- About-her items injected by js/timeline.js from js/data.js -->
+  </ol>
+</section>
+
+<!-- ===================== ACT III — FUTURE ===================== -->
+<section class="future" id="next">
+  <p class="section-label">act iii — what's next</p>
+  <h2 class="future-title">things I want to do with you</h2>
+  <p class="future-sub">not a list of plans. just things I think about when I think about us.</p>
+  <ul class="future-pills" id="future-pills">
+    <!-- Future pills injected by js/timeline.js from js/data.js -->
+  </ul>
+  <div class="future-letter">
+    <p class="future-letter-label">a note</p>
+    <p class="future-letter-text" id="future-letter-text">
+      I don't know exactly what comes next. But I know I want to find out with you.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== GALLERY (optional extra photos) ===================== -->
+<section class="gallery">
+  <p class="section-label">a few more</p>
+  <div class="gallery-grid" id="gallery-grid">
+    <!-- Gallery thumbnails injected by js/timeline.js from js/data.js -->
+  </div>
+</section>
+
+<!-- ===================== CLOSING / BIRTHDAY ===================== -->
+<section class="closing" id="birthday">
+  <p class="closing-date">August 17</p>
+  <h2 class="closing-msg">happy birthday,<br>Srihitha</h2>
+  <p class="closing-sig">with love, always — Sawan</p>
+</section>
+
+<!-- Lightbox for gallery + timeline media -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <div class="lightbox-content" id="lightbox-content"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
