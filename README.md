@@ -1,1 +1,42 @@
 # togetherness
+
+A Claude Code plugin that helps you build a personalized love-story website for your boyfriend, girlfriend, or partner. Claude interviews you about your relationship, writes the copy from your real details, and wires it into a polished, scroll-driven static site (no build step).
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add sa1dasari/togetherness
+/plugin install togetherness@togetherness
+```
+
+Then ask: `/togetherness` or "make a birthday website for my girlfriend".
+
+## What you get
+
+- Cinematic hero, a ~10-entry memory timeline with photos/videos, a playful "things I know about you" section, a "what's next" section with a closing note, a gallery, and an occasion message.
+- All content in one file: `js/data.js`. Photos and videos go in `assets/`.
+
+## Scale and quality
+
+- `scripts/scaffold.js` fills placeholders with correct escaping, so names with quotes or `<>` can't break or inject into the page.
+- `scripts/check.js` validates a site: leftover placeholders, parseable data, missing media files, oversized media, missing alt text.
+- CI (`.github/workflows/validate.yml`) validates manifests, the skill frontmatter, the template and a hostile-input scaffold test on every PR.
+- Sites are `noindex` and make no network calls except Google Fonts. See `CONTRIBUTING.md` and `CHANGELOG.md`.
+
+## Layout
+
+```
+.claude-plugin/plugin.json        plugin manifest
+.claude-plugin/marketplace.json   lets anyone add this repo as a marketplace
+skills/togetherness/SKILL.md      the skill (interview + fill-in workflow)
+skills/togetherness/template/     the static site Claude copies and fills in
+skills/togetherness/scripts/      scaffold.js and check.js
+```
+
+You can also use the template without Claude: copy `skills/togetherness/template/`, replace the `{{PLACEHOLDERS}}`, and edit `js/data.js`.
+
+## Privacy
+
+Everything stays local until you deploy it. If you host the site, anyone with the link can view it.
