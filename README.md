@@ -18,6 +18,13 @@ Then ask: `/togetherness` or "make a birthday website for my girlfriend".
 - Cinematic hero, a ~10-entry memory timeline with photos/videos, a playful "things I know about you" section, a "what's next" section with a closing note, a gallery, and an occasion message.
 - All content in one file: `js/data.js`. Photos and videos go in `assets/`.
 
+## Scale and quality
+
+- `scripts/scaffold.js` fills placeholders with correct escaping, so names with quotes or `<>` can't break or inject into the page.
+- `scripts/check.js` validates a site: leftover placeholders, parseable data, missing media files, oversized media, missing alt text.
+- CI (`.github/workflows/validate.yml`) validates manifests, the skill frontmatter, the template and a hostile-input scaffold test on every PR.
+- Sites are `noindex` and make no network calls except Google Fonts. See `CONTRIBUTING.md` and `CHANGELOG.md`.
+
 ## Layout
 
 ```
@@ -25,6 +32,7 @@ Then ask: `/togetherness` or "make a birthday website for my girlfriend".
 .claude-plugin/marketplace.json   lets anyone add this repo as a marketplace
 skills/togetherness/SKILL.md      the skill (interview + fill-in workflow)
 skills/togetherness/template/     the static site Claude copies and fills in
+skills/togetherness/scripts/      scaffold.js and check.js
 ```
 
 You can also use the template without Claude: copy `skills/togetherness/template/`, replace the `{{PLACEHOLDERS}}`, and edit `js/data.js`.

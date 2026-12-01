@@ -1,0 +1,27 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Manifests are valid JSON
+        run: |
+          node -e "for (const f of ['.claude-plugin/plugin.json','.claude-plugin/marketplace.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))"
+      - name: SKILL.md has required frontmatter
+        run: |
+          head -5 skills/togetherness/SKILL.md | grep -q '^name: togetherness$'
+          head -5 skills/togetherness/SKILL.md | grep -q '^description: '
+      - name: Template validates
+        run: node skills/togetherness/scripts/check.js skills/togetherness/template --template
+      - name: Scaffold smoke test (hostile input must stay inert)
+        run: |
+          out="$(mktemp -d)/site"
+          node skills/togetherness/scripts/scaffold.js "$out" --partner 'A"<b>&Q' --sender "Sam" --date "May 1" --message "happy anniversary"
+          node skills/togetherness/scripts/check.js "$out"
+          ! grep -q '<b>' "$out/index.html" "$out/js/data.js"

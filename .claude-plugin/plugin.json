@@ -1,6 +1,6 @@
 {
   "name": "togetherness",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build a cinematic, scrolling love-story website for your partner: timeline, things you know about them, a future letter, and a gallery. Claude interviews you and writes the content.",
   "author": { "name": "sa1dasari" },
   "repository": "https://github.com/sa1dasari/togetherness",
