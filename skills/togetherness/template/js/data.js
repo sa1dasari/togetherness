@@ -7,6 +7,28 @@
 const SITE_DATA = {
 
   // ---------------------------------------------------------
+  // META — names, titles, and the occasion. Any field left out
+  // falls back to the default text already in index.html.
+  // HTML (like <br>) is allowed in the headline fields.
+  // ---------------------------------------------------------
+  meta: {
+    partnerName: "{{PARTNER}}",
+    senderName: "{{SENDER}}",
+    pageTitle: "For {{PARTNER}}",
+    heroEyebrow: "for you, always",
+    heroTitle: "our story,<br>&amp; everything after",
+    heroSub: "a story worth keeping",
+    navClosing: "celebrate",
+    aboutTitle: "things I know about you",
+    aboutSubtitle: "(that you probably wish I didn't)",
+    futureTitle: "things I want to do with you",
+    futureSub: "not a list of plans. just things I think about when I think about us.",
+    closingDate: "{{OCCASION_DATE}}",
+    closingMessage: "{{OCCASION_MESSAGE}},<br>{{PARTNER}}",
+    closingSignoff: "with love, always — {{SENDER}}"
+  },
+
+  // ---------------------------------------------------------
   // ACT I — TIMELINE (aim for ~10 entries)
   // media.type: "photo" | "video"
   // media.src: path like "assets/photos/first-date.jpg"
@@ -16,7 +38,7 @@ const SITE_DATA = {
     {
       date: "the beginning",
       title: "the night we met",
-      text: "Placeholder — write the real story here. Be specific: a place, a smell, a thing she said, the song playing. Specific beats sweeping every time.",
+      text: "Placeholder — write the real story here. Be specific: a place, a smell, a thing they said, the song playing. Specific beats sweeping every time.",
       media: { type: "photo", src: "", alt: "" }
     },
     {
@@ -76,19 +98,19 @@ const SITE_DATA = {
   ],
 
   // ---------------------------------------------------------
-  // ACT II — THINGS I KNOW ABOUT YOU (playful & funny tone)
+  // ACT II — THINGS I KNOW ABOUT THEM (playful & funny tone)
   // Keep these short — one or two sentences each.
   // Use <strong>...</strong> to bold a word or phrase for emphasis.
   // ---------------------------------------------------------
-  aboutHer: [
+  aboutPartner: [
     {
-      text: "You've sent me <strong>seventeen TikToks</strong> before 8am on more than one occasion and have never once asked if I watched them. You already know I did."
+      text: "Placeholder — a habit of theirs, e.g. they send <strong>seventeen reels</strong> before 8am and never ask if you watched. You already know you did."
     },
     {
-      text: "You say \"I'm not hungry\" and then eat <strong>half my plate</strong> within four minutes of the food arriving."
+      text: "Placeholder — a running joke, e.g. \"I'm not hungry\" followed by <strong>half your plate</strong> disappearing."
     },
     {
-      text: "You narrate the show while we're watching it, including telling me things that are about to happen, including things I could clearly see were about to happen."
+      text: "Placeholder — something they do every single time. The more specific, the funnier."
     },
     {
       text: "Placeholder — replace with a real, specific, funny observation. The more specific, the funnier."
@@ -97,7 +119,7 @@ const SITE_DATA = {
       text: "Placeholder — another one. Aim for 8\u201312 total."
     },
     {
-      text: "Placeholder — these can be roasting her affectionately. That's the tone."
+      text: "Placeholder — these can be roasting them affectionately. That's the tone."
     }
   ],
 

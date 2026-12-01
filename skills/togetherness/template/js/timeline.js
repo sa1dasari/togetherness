@@ -91,12 +91,12 @@
     });
   }
 
-  // -------- Act II: about her --------
+  // -------- Act II: about them --------
   function renderAbout() {
     const list = document.getElementById("about-list");
     if (!list) return;
 
-    SITE_DATA.aboutHer.forEach((item, i) => {
+    (SITE_DATA.aboutPartner || []).forEach((item, i) => {
       const li = el("li", "about-item");
       const num = el("span", "about-num", String(i + 1).padStart(2, "0"));
       num.setAttribute("aria-hidden", "true");
@@ -205,8 +205,19 @@
     targets.forEach((t) => observer.observe(t));
   }
 
+  // -------- Meta: names, titles, occasion --------
+  function applyMeta() {
+    const meta = SITE_DATA.meta || {};
+    if (meta.pageTitle) document.title = meta.pageTitle;
+    document.querySelectorAll("[data-meta]").forEach((node) => {
+      const value = meta[node.dataset.meta];
+      if (value) node.innerHTML = value;
+    });
+  }
+
   // -------- Init --------
   document.addEventListener("DOMContentLoaded", () => {
+    applyMeta();
     renderTimeline();
     renderAbout();
     renderFuture();

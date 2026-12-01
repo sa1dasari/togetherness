@@ -1,0 +1,11 @@
+{
+  "name": "togetherness",
+  "owner": { "name": "sa1dasari" },
+  "plugins": [
+    {
+      "name": "togetherness",
+      "source": "./",
+      "description": "Build a personalized love-story website for your partner, guided by Claude."
+    }
+  ]
+}
