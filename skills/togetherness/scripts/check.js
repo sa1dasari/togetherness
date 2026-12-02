@@ -35,6 +35,32 @@ for (const k of ["meta", "timeline", "aboutPartner", "futurePills", "gallery"]) 
 }
 if (data.timeline && data.timeline.length < 3) warnings.push("timeline has fewer than 3 entries");
 
+// games (optional)
+const g = data.games;
+if (g && g.quiz) {
+  (g.quiz.questions || []).forEach((q, n) => {
+    const tag = "quiz question " + (n + 1);
+    if (!q.q) problems.push(tag + " has no text");
+    if (!Array.isArray(q.options) || q.options.length < 2) problems.push(tag + " needs at least 2 options");
+    else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) problems.push(tag + " answer index is out of range");
+    if (!isTemplate && /placeholder|^option [a-d]$/i.test(JSON.stringify(q))) warnings.push(tag + " still has placeholder text");
+  });
+  if (!(g.quiz.questions || []).length) warnings.push("games.quiz has no questions (the quiz will be hidden)");
+}
+if (g && g.match) {
+  const pairs = g.match.pairs || [];
+  if (pairs.length < 2) warnings.push("games.match needs at least 2 pairs (the game will be hidden)");
+  if (pairs.length > 8) warnings.push("games.match uses only the first 8 pairs");
+  pairs.forEach((p) => {
+    if (p.src && !/^https?:/i.test(p.src)) {
+      const f = path.join(dir, p.src);
+      if (!fs.existsSync(f)) problems.push("match image not found: " + p.src);
+      else if (fs.statSync(f).size > 307200) warnings.push(p.src + " is over 300 KB; resize for the match game");
+    }
+  });
+  if (!isTemplate && /^placeholder/i.test(g.match.win || "")) warnings.push("games.match.win still has placeholder text");
+}
+
 const media = [...(data.timeline || []).map((e) => e.media), ...(data.gallery || [])].filter(Boolean);
 let filled = 0;
 for (const m of media) {

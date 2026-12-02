@@ -10,6 +10,7 @@ Generate a static, no-build website (HTML/CSS/JS) that tells a couple's story in
 - **Act I: our story**, a vertical timeline of ~10 memories, each with a photo or video.
 - **Act II: things I know about you**, 8-12 short, funny, specific observations.
 - **Act III: what's next**, short "things I want to do with you" pills and a closing note.
+- **Act IV: play**, two optional mini-games: a "how well do you know me?" quiz and a memory-match game (photos or emoji).
 - A gallery of extra photos and a closing message for the occasion.
 
 The template lives next to this file in `template/`. All content is in `template/js/data.js`; do not touch the CSS or HTML unless the user asks for design changes.
@@ -26,11 +27,12 @@ The template lives next to this file in `template/`. All content is in `template
    `node "${CLAUDE_SKILL_DIR}/scripts/scaffold.js" ./for-<name> --partner "<Partner>" --sender "<Sender>" --date "<Occasion date>" --message "<e.g. happy birthday>"`
 3. **Tune the `meta` block** in `js/data.js`: `heroTitle`, `heroEyebrow`, `navClosing`, and section headings to fit the occasion (an anniversary, apology and birthday read differently). Edit only `data.js` for content.
 4. **Collect the stories.** Interview the user conversationally, a few memories at a time, for the timeline slots (first meeting, early conversations, an ordinary day, first trip, a real fight, a hard season, a recent moment). Then draw out Act II: habits, phrases, quirks, things only they would know.
-5. **Write the copy** in the user's voice, from *their* details. Specific beats sweeping: keep names of places, foods, songs, and exact phrases they gave you. Never invent shared memories or facts. If the user is thin on detail for a slot, ask a follow-up or leave a clearly marked placeholder rather than fabricating.
-6. **Media.** Have the user drop photos/videos in `assets/photos/` and `assets/videos/`, then set each `media.src` (and `poster` for videos). Entries with an empty `src` render as soft placeholders, so the site works before media is added. Suggest compressing large photos (~300-500 KB) and videos (<20 MB).
-7. **Validate** before showing the user: `node "${CLAUDE_SKILL_DIR}/scripts/check.js" ./for-<name>`. Fix every ERROR; relay WARNs (leftover placeholder text, missing alt text, oversized or missing media) and resolve them with the user.
-8. **Preview** with `python3 -m http.server 8000` from the site folder and check it at phone width (the recipient will likely open it on a phone).
-9. **Ship** (optional): it's a plain static folder. Offer GitHub Pages, Netlify Drop, or Cloudflare Pages. Remind the user that anyone with the link can see it and to keep photos they would not want public off it; consider an unguessable URL or password protection.
+5. **Games (optional, ask first).** Offer the quiz and memory match; keep what they want, set `games: null` or delete one to hide it. For the quiz, ask for 5-8 questions with true answers only the two of them know (first date spot, their order, a nickname) and a one-line story to `reveal`. Add plausible-but-wrong options, kept kind and funny. Never invent answers. Set `answer` to the 0-based index of the right option and fill `results.low/mid/high`. For memory match, use 6 pairs (max 8): small cropped photos (<300 KB, set `src`) or an emoji `label` for things that are "theirs" (a drink, a show, a place). Game text is plain text, not HTML.
+6. **Write the copy** in the user's voice, from *their* details. Specific beats sweeping: keep names of places, foods, songs, and exact phrases they gave you. Never invent shared memories or facts. If the user is thin on detail for a slot, ask a follow-up or leave a clearly marked placeholder rather than fabricating.
+7. **Media.** Have the user drop photos/videos in `assets/photos/` and `assets/videos/`, then set each `media.src` (and `poster` for videos). Entries with an empty `src` render as soft placeholders, so the site works before media is added. Suggest compressing large photos (~300-500 KB) and videos (<20 MB).
+8. **Validate** before showing the user: `node "${CLAUDE_SKILL_DIR}/scripts/check.js" ./for-<name>`. Fix every ERROR; relay WARNs (leftover placeholder text, missing alt text, oversized or missing media) and resolve them with the user.
+9. **Preview** with `python3 -m http.server 8000` from the site folder and check it at phone width (the recipient will likely open it on a phone).
+10. **Ship** (optional): it's a plain static folder. Offer GitHub Pages, Netlify Drop, or Cloudflare Pages. Remind the user that anyone with the link can see it and to keep photos they would not want public off it; consider an unguessable URL or password protection.
 
 ## Rules (read before starting)
 

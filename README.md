@@ -25,7 +25,7 @@ Then ask: `/togetherness` or "make a birthday website for my girlfriend".
 
 ## What you get
 
-- Cinematic hero, a ~10-entry memory timeline with photos/videos, a playful "things I know about you" section, a "what's next" section with a closing note, a gallery, and an occasion message.
+- Cinematic hero, a ~10-entry memory timeline with photos/videos, a playful "things I know about you" section, a "what's next" section with a closing note, **two playable mini-games** (a "how well do you know me?" quiz and a photo/emoji memory match, both optional), a gallery, and an occasion message.
 - All content in one file: `js/data.js`. Photos and videos go in `assets/`.
 
 ## Scale and quality
