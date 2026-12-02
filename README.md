@@ -2,6 +2,16 @@
 
 A Claude Code plugin that helps you build a personalized love-story website for your boyfriend, girlfriend, or partner. Claude interviews you about your relationship, writes the copy from your real details, and wires it into a polished, scroll-driven static site (no build step).
 
+![Preview of a site built with togetherness: hero, timeline, about, future and closing sections](docs/preview.png)
+
+<details><summary>Scroll demo (GIF)</summary>
+
+![Scrolling through a generated site on a phone](docs/demo.gif)
+
+</details>
+
+*Preview uses fictional demo content and generated gradient images.*
+
 ## Install
 
 In Claude Code:
@@ -36,6 +46,12 @@ skills/togetherness/scripts/      scaffold.js and check.js
 ```
 
 You can also use the template without Claude: copy `skills/togetherness/template/`, replace the `{{PLACEHOLDERS}}`, and edit `js/data.js`.
+
+## Try it
+
+1. Install (above), then in Claude Code say: `make an anniversary site for my girlfriend`.
+2. Answer the interview, add your photos to `for-<name>/assets/photos/`, and run `node <skill>/scripts/check.js for-<name>`.
+3. Preview with `python3 -m http.server` inside the folder, check it on your phone, then deploy (GitHub Pages, Netlify Drop or Cloudflare Pages).
 
 ## Privacy
 
