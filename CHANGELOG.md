@@ -6,3 +6,6 @@
 
 ## 0.1.0
 - Initial plugin and generic template.
+
+## 0.2.1
+- Add README preview image and scroll demo GIF.
