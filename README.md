@@ -2,15 +2,21 @@
 
 A Claude Code plugin that helps you build a personalized love-story website for your boyfriend, girlfriend, or partner. Claude interviews you about your relationship, writes the copy from your real details, and wires it into a polished, scroll-driven static site (no build step).
 
-![Preview of a site built with togetherness: hero, timeline, about, future and closing sections](docs/preview.png)
+**Story layout**: hero, timeline, "things I know about you", then the games.
 
-<details><summary>Scroll demo (GIF)</summary>
+![Story layout: hero, timeline, about, this-or-that game and the spin-the-wheel result](docs/preview.png)
 
-![Scrolling through a generated site on a phone](docs/demo.gif)
+**Chapters layout**: a mood-picker landing page, captioned photo chapters, and every game as its own mood.
+
+![Chapters layout: mood landing page, photo chapter, this-or-that, guess the year and the wheel](docs/preview-chapters.png)
+
+<details><summary>Demo GIF: landing page, a chapter, three games and a wheel spin</summary>
+
+![Phone demo: pick a mood, browse a chapter, play this-or-that, guess the year, spin the wheel](docs/demo.gif)
 
 </details>
 
-*Preview uses fictional demo content and generated gradient images.*
+*Previews use fictional demo content and generated gradient images.*
 
 ## Install
 

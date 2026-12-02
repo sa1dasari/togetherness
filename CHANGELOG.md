@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1
+- Refresh README images and demo GIF to show the chapters layout and the new games.
+
 ## 0.4.0
 - New games: **this or that**, **guess the year**, and **spin the wheel** (saved result, one confirmed retry, optional bonus spin).
 - New **chapters layout** (`meta.layout: "chapters"`): mood-picker landing page + captioned photo chapters; games appear as moods.
