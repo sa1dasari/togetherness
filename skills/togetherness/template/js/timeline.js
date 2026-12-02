@@ -205,6 +205,9 @@
     targets.forEach((t) => observer.observe(t));
   }
 
+  // Shared with chapters.js
+  window.TogethernessUI = { renderMedia: renderMedia, openLightbox: openLightbox, el: el };
+
   // -------- Meta: names, titles, occasion --------
   function applyMeta() {
     const meta = SITE_DATA.meta || {};

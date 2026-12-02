@@ -16,8 +16,21 @@
 </head>
 <body>
 
+<!-- ===================== CHAPTERS LAYOUT (only used when SITE_DATA.meta.layout === "chapters"; removed otherwise) ===================== -->
+<div class="landing" id="landing" hidden>
+  <div class="landing-inner">
+    <p class="landing-eyebrow" data-meta="landingEyebrow"></p>
+    <h1 class="landing-title" data-meta="landingTitle"></h1>
+    <p class="landing-question" data-meta="landingQuestion">what are you in the mood for?</p>
+    <div class="mood-grid" id="mood-grid" role="list"></div>
+    <p class="landing-hint"><button class="hint-btn" id="start-from-top" data-meta="landingStart">or start from the beginning</button></p>
+  </div>
+</div>
+<nav class="nav nav--chapters" id="chapter-nav" aria-label="Chapters" hidden></nav>
+<main id="chapters" hidden></main>
+
 <!-- ===================== NAV ===================== -->
-<nav class="nav" id="nav" aria-label="Site sections">
+<nav class="nav" id="nav" data-story aria-label="Site sections">
   <a href="#us" class="nav-pill" data-section="us">us</a>
   <a href="#you" class="nav-pill" data-section="you">you</a>
   <a href="#next" class="nav-pill" data-section="next">next</a>
@@ -26,7 +39,7 @@
 </nav>
 
 <!-- ===================== HERO ===================== -->
-<section class="hero" id="us">
+<section class="hero" id="us" data-story>
   <div class="hero-media">
     <!-- PLACEHOLDER: swap for <img src="assets/photos/hero.jpg" alt=""> or a muted looping <video> -->
     <div class="media-placeholder hero-placeholder" aria-hidden="true">
@@ -45,13 +58,13 @@
 </section>
 
 <!-- ===================== ACT I — TIMELINE ===================== -->
-<p class="section-label">act i — our story</p>
-<ol class="timeline" id="timeline-list">
+<p class="section-label" data-story>act i — our story</p>
+<ol class="timeline" id="timeline-list" data-story>
   <!-- Timeline entries are injected by js/timeline.js from js/data.js -->
 </ol>
 
 <!-- ===================== ACT II — ABOUT THEM ===================== -->
-<section class="about" id="you">
+<section class="about" id="you" data-story>
   <p class="section-label section-label--dark">act ii — you</p>
   <h2 class="about-title"><span data-meta="aboutTitle">things I know about you</span><br><span class="about-title-sub" data-meta="aboutSubtitle">(that you probably wish I didn't)</span></h2>
   <ol class="about-list" id="about-list">
@@ -60,7 +73,7 @@
 </section>
 
 <!-- ===================== ACT III — FUTURE ===================== -->
-<section class="future" id="next">
+<section class="future" id="next" data-story>
   <p class="section-label">act iii — what's next</p>
   <h2 class="future-title" data-meta="futureTitle">things I want to do with you</h2>
   <p class="future-sub" data-meta="futureSub">not a list of plans. just things I think about when I think about us.</p>
@@ -81,12 +94,27 @@
   <h2 class="play-title" data-meta="playTitle">a couple of games</h2>
   <p class="play-sub" data-meta="playSub">no prizes. just bragging rights.</p>
 
-  <div class="game" id="game-quiz" hidden>
+  <div class="game" id="game-quiz" data-mood-emoji="🧠" data-mood-sub="a little quiz" hidden>
     <h3 class="game-title" data-meta="quizTitle">how well do you know me?</h3>
     <div class="game-body" id="quiz-body" aria-live="polite"></div>
   </div>
 
-  <div class="game" id="game-match" hidden>
+  <div class="game" id="game-tot" data-mood-emoji="🎭" data-mood-sub="how well do you know us?" hidden>
+    <h3 class="game-title" data-meta="totTitle">this or that</h3>
+    <div class="game-body" id="tot-body" aria-live="polite"></div>
+  </div>
+
+  <div class="game" id="game-year" data-mood-emoji="📸" data-mood-sub="how good is your memory?" hidden>
+    <h3 class="game-title" data-meta="yearTitle">guess the year</h3>
+    <div class="game-body" id="year-body" aria-live="polite"></div>
+  </div>
+
+  <div class="game" id="game-wheel" data-mood-emoji="🎡" data-mood-sub="win a reward" hidden>
+    <h3 class="game-title" data-meta="wheelTitle">spin the wheel</h3>
+    <div class="game-body" id="wheel-body" aria-live="polite"></div>
+  </div>
+
+  <div class="game" id="game-match" data-mood-emoji="🃏" data-mood-sub="find the pairs" hidden>
     <h3 class="game-title" data-meta="matchTitle">memory match</h3>
     <p class="game-status" id="match-status" aria-live="polite"></p>
     <div class="match-grid" id="match-grid"></div>
@@ -94,7 +122,7 @@
 </section>
 
 <!-- ===================== GALLERY (optional extra photos) ===================== -->
-<section class="gallery">
+<section class="gallery" data-story>
   <p class="section-label">a few more</p>
   <div class="gallery-grid" id="gallery-grid">
     <!-- Gallery thumbnails injected by js/timeline.js from js/data.js -->
@@ -106,6 +134,7 @@
   <p class="closing-date" data-meta="closingDate"></p>
   <h2 class="closing-msg" data-meta="closingMessage"></h2>
   <p class="closing-sig" data-meta="closingSignoff"></p>
+  <button class="game-btn restart-btn" id="restart-btn" hidden data-meta="restartLabel">back to the beginning ↩</button>
 </section>
 
 <!-- Lightbox for gallery + timeline media -->
@@ -117,6 +146,7 @@
 <script src="js/data.js"></script>
 <script src="js/timeline.js"></script>
 <script src="js/games.js"></script>
+<script src="js/chapters.js"></script>
 <script src="js/nav.js"></script>
 </body>
 </html>

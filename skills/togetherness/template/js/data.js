@@ -12,6 +12,17 @@ const SITE_DATA = {
   // HTML (like <br>) is allowed in the headline fields.
   // ---------------------------------------------------------
   meta: {
+    // "story" = timeline + about + future (needs writing, few photos are fine)
+    // "chapters" = mood-picker landing + photo chapters (needs ~20+ photos with captions)
+    layout: "story",
+    landingEyebrow: "{{OCCASION_MESSAGE}}, {{PARTNER}}",
+    landingTitle: "this is what <em>love looks like</em>",
+    landingQuestion: "what are you in the mood for?",
+    landingStart: "or start from the beginning",
+    restartLabel: "back to the beginning ↩",
+    totTitle: "this or that",
+    yearTitle: "guess the year",
+    wheelTitle: "spin the wheel",
     partnerName: "{{PARTNER}}",
     senderName: "{{SENDER}}",
     pageTitle: "For {{PARTNER}}",
@@ -153,10 +164,99 @@ const SITE_DATA = {
   ],
 
   // ---------------------------------------------------------
+  // CHAPTERS (only used when meta.layout is "chapters")
+  // Each chapter is one mood on the landing page. Photos need real captions.
+  // media: { type: "photo" | "video", src, poster?, alt? }; empty src = placeholder.
+  // ---------------------------------------------------------
+  chapters: {
+    order: ["silly", "soft", "firsts", "adventures"],
+    items: {
+      silly: {
+        mood: { emoji: "😂", label: "like laughing", sub: "show me the silly ones" },
+        title: "the silly ones",
+        items: [
+          { type: "photo", src: "", alt: "", caption: "Placeholder — a funny moment, in your own words." },
+          { type: "photo", src: "", alt: "", caption: "Placeholder — another one." }
+        ]
+      },
+      soft: {
+        mood: { emoji: "🥺", label: "a little soft", sub: "the tender moments" },
+        title: "the soft ones",
+        items: [
+          { type: "photo", src: "", alt: "", caption: "Placeholder — a tender moment." },
+          { type: "photo", src: "", alt: "", caption: "Placeholder — another one." }
+        ]
+      },
+      firsts: {
+        mood: { emoji: "✨", label: "nostalgic", sub: "take me back to the firsts" },
+        title: "the firsts",
+        items: [
+          { type: "photo", src: "", alt: "", caption: "Placeholder — first date." },
+          { type: "photo", src: "", alt: "", caption: "Placeholder — first trip." }
+        ]
+      },
+      adventures: {
+        mood: { emoji: "🌍", label: "adventurous", sub: "places we explored" },
+        title: "adventures",
+        items: [
+          { type: "photo", src: "", alt: "", caption: "Placeholder — somewhere you went together." },
+          { type: "video", src: "", poster: "", alt: "", caption: "Placeholder — a short clip." }
+        ]
+      }
+    }
+  },
+
+  // ---------------------------------------------------------
   // GAMES (optional). Remove a game, or set games: null, to hide it.
   // Plain text only here (no HTML). Use REAL facts about the two of you.
   // ---------------------------------------------------------
   games: {
+    // "this or that": the player picks who is more likely to ...
+    // answer: "sender" | "partner" | "both". right / wrong = the line shown after.
+    thisOrThat: {
+      labels: { sender: "", partner: "definitely me" }, // sender label defaults to "definitely <senderName>"
+      questions: [
+        { q: "Placeholder — who is more likely to be late?", answer: "partner", right: "Placeholder — said with love.", wrong: "Placeholder — a playful roast." },
+        { q: "Placeholder — who finishes the other's food?", answer: "sender", right: "Placeholder.", wrong: "Placeholder." },
+        { q: "Placeholder — who said I love you first?", answer: "both", right: "Placeholder — honestly, neither of us knows.", wrong: "Placeholder." }
+      ],
+      results: {
+        low: "Placeholder — {score}/{total}. Do you even know who I am?",
+        mid: "Placeholder — {score}/{total}. Not bad.",
+        high: "Placeholder — {score}/{total}. You know us better than I do."
+      }
+    },
+
+    // "guess the year": a photo + 3-4 year buttons. year must be one of options.
+    guessYear: {
+      rounds: [
+        { src: "", hint: "the very beginning", year: "2023", options: ["2021", "2022", "2023", "2024"], right: "Placeholder.", wrong: "Placeholder." },
+        { src: "", hint: "our first trip", year: "2024", options: ["2022", "2023", "2024", "2025"], right: "Placeholder.", wrong: "Placeholder." }
+      ],
+      results: {
+        low: "Placeholder — {score}/{total}. Time to look at more photos of us.",
+        mid: "Placeholder — {score}/{total}. The memories are there, the years are fuzzy.",
+        high: "Placeholder — {score}/{total}. Flawless memory."
+      }
+    },
+
+    // "spin the wheel": the PARTNER wins one reward, which the SENDER must deliver.
+    // Only promise what you will actually do. 6-10 rewards. spinAgain: true = bonus spin.
+    // One spin is saved in the browser; allowRetry gives one extra (confirmed) re-spin.
+    wheel: {
+      allowRetry: true,
+      hint: "one spin. make it count.",
+      rewards: [
+        { emoji: "🎬", label: "Movie night", reward: "Placeholder — you pick the film and every snack." },
+        { emoji: "🍝", label: "I cook", reward: "Placeholder — I cook whatever you want." },
+        { emoji: "🌟", label: "Yes day", reward: "Placeholder — a day where my answer is yes." },
+        { emoji: "✈️", label: "Next trip", reward: "Placeholder — you choose where we go next." },
+        { emoji: "🔄", label: "Spin again", reward: "Lucky you — spin again!", spinAgain: true },
+        { emoji: "💆", label: "Pamper you", reward: "Placeholder — a massage and no complaints." }
+      ]
+    },
+
+    // "how well do you know me?" quiz.
     // answer = index (starting at 0) of the correct option.
     // reveal = optional short line shown after answering (the story behind it).
     quiz: {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+- New games: **this or that**, **guess the year**, and **spin the wheel** (saved result, one confirmed retry, optional bonus spin).
+- New **chapters layout** (`meta.layout: "chapters"`): mood-picker landing page + captioned photo chapters; games appear as moods.
+- `check.js` validates the new games, layouts, chapter photos and year options.
+- Skill interview now covers layout and all five games, with a "only promise what you will deliver" rule for the wheel.
+
 ## 0.3.0
 - Add optional games: "how well do you know me" quiz and memory match (`games` in `data.js`, `js/games.js`).
 - `check.js` validates quiz answers and match images.

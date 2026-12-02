@@ -25,7 +25,7 @@ Then ask: `/togetherness` or "make a birthday website for my girlfriend".
 
 ## What you get
 
-- Cinematic hero, a ~10-entry memory timeline with photos/videos, a playful "things I know about you" section, a "what's next" section with a closing note, **two playable mini-games** (a "how well do you know me?" quiz and a photo/emoji memory match, both optional), a gallery, and an occasion message.
+- Cinematic hero, a ~10-entry memory timeline with photos/videos, a playful "things I know about you" section, a "what's next" section with a closing note, **five optional playable games** (quiz, memory match, this-or-that, guess-the-year, and a spin-the-wheel reward), a gallery, and an occasion message.
 - All content in one file: `js/data.js`. Photos and videos go in `assets/`.
 
 ## Scale and quality
@@ -46,6 +46,11 @@ skills/togetherness/scripts/      scaffold.js and check.js
 ```
 
 You can also use the template without Claude: copy `skills/togetherness/template/`, replace the `{{PLACEHOLDERS}}`, and edit `js/data.js`.
+
+## Two layouts
+
+- `story` (default): timeline, "things I know about you", future note. Needs writing; a few photos are enough.
+- `chapters`: a mood-picker landing page ("what are you in the mood for?") and captioned photo chapters. Best with 12+ photos. Set `meta.layout: "chapters"` in `data.js`, or tell Claude which you want.
 
 ## Try it
 

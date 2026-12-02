@@ -61,7 +61,61 @@ if (g && g.match) {
   if (!isTemplate && /^placeholder/i.test(g.match.win || "")) warnings.push("games.match.win still has placeholder text");
 }
 
-const media = [...(data.timeline || []).map((e) => e.media), ...(data.gallery || [])].filter(Boolean);
+// layout + chapters
+const layout = (data.meta && data.meta.layout) || "story";
+if (["story", "chapters"].indexOf(layout) === -1) problems.push('meta.layout must be "story" or "chapters" (got "' + layout + '")');
+const chapterMedia = [];
+if (layout === "chapters") {
+  const ch = data.chapters;
+  if (!ch || !Array.isArray(ch.order) || !ch.order.length) problems.push("meta.layout is chapters but SITE_DATA.chapters.order is empty");
+  else {
+    ch.order.forEach((k) => {
+      const c = ch.items && ch.items[k];
+      if (!c) { problems.push('chapters.order lists "' + k + '" but chapters.items has no such chapter'); return; }
+      if (!c.mood || !c.mood.label) warnings.push('chapter "' + k + '" has no mood label for the landing page');
+      (c.items || []).forEach((it) => {
+        chapterMedia.push(it);
+        if (!isTemplate && it.src && !it.caption) warnings.push("chapter photo without caption: " + it.src);
+      });
+      if (!isTemplate && (c.items || []).some((it) => /^placeholder/i.test(it.caption || ""))) warnings.push('chapter "' + k + '" has placeholder caption(s)');
+    });
+    if (!isTemplate && chapterMedia.filter((m) => m.src).length < 12) warnings.push("chapters layout works best with 12+ photos; only " + chapterMedia.filter((m) => m.src).length + " set");
+  }
+}
+
+// games: this-or-that, guess-the-year, wheel
+if (g && g.thisOrThat) {
+  (g.thisOrThat.questions || []).forEach((q, n) => {
+    const tag = "thisOrThat question " + (n + 1);
+    if (!q.q) problems.push(tag + " has no text");
+    if (["sender", "partner", "both"].indexOf(q.answer) === -1) problems.push(tag + ' answer must be "sender", "partner" or "both"');
+    if (!isTemplate && /placeholder/i.test(JSON.stringify(q))) warnings.push(tag + " still has placeholder text");
+  });
+  if (!(g.thisOrThat.questions || []).length) warnings.push("games.thisOrThat has no questions (hidden)");
+}
+const yearMedia = [];
+if (g && g.guessYear) {
+  (g.guessYear.rounds || []).forEach((r, n) => {
+    const tag = "guessYear round " + (n + 1);
+    if (!Array.isArray(r.options) || r.options.length < 2) problems.push(tag + " needs at least 2 options");
+    else if (r.options.map(String).indexOf(String(r.year)) === -1) problems.push(tag + " year " + r.year + " is not one of its options");
+    if (!isTemplate && !r.src) warnings.push(tag + " has no photo yet");
+    else if (r.src) yearMedia.push({ type: "photo", src: r.src, alt: r.alt || r.hint || "" });
+    if (!isTemplate && /placeholder/i.test(JSON.stringify(r))) warnings.push(tag + " still has placeholder text");
+  });
+}
+if (g && g.wheel) {
+  const rw = g.wheel.rewards || [];
+  if (rw.length < 3) warnings.push("games.wheel needs at least 3 rewards (hidden)");
+  if (rw.length > 10) warnings.push("games.wheel uses only the first 10 rewards");
+  if (rw.length && rw.every((r) => r.spinAgain)) problems.push("games.wheel needs at least one real (non spin-again) reward");
+  rw.forEach((r, n) => {
+    if (!r.label || !r.reward) problems.push("wheel reward " + (n + 1) + " needs both label and reward");
+    if (!isTemplate && /placeholder/i.test(r.reward || "")) warnings.push("wheel reward " + (n + 1) + " still has placeholder text; only promise what you will deliver");
+  });
+}
+
+const media = [...(data.timeline || []).map((e) => e.media), ...(data.gallery || []), ...chapterMedia, ...yearMedia].filter(Boolean);
 let filled = 0;
 for (const m of media) {
   for (const key of ["src", "poster"]) {

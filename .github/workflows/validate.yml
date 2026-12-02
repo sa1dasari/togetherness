@@ -25,3 +25,15 @@ jobs:
           node skills/togetherness/scripts/scaffold.js "$out" --partner 'A"<b>&Q' --sender "Sam" --date "May 1" --message "happy anniversary"
           node skills/togetherness/scripts/check.js "$out"
           ! grep -q '<b>' "$out/index.html" "$out/js/data.js"
+      - name: Chapters layout scaffold passes validation
+        run: |
+          out="$(mktemp -d)/site"
+          node skills/togetherness/scripts/scaffold.js "$out" --partner "Sam" --sender "Alex" --date "May 1" --message "happy anniversary"
+          sed -i 's/layout: "story"/layout: "chapters"/' "$out/js/data.js"
+          node skills/togetherness/scripts/check.js "$out"
+      - name: Validator rejects bad game data
+        run: |
+          out="$(mktemp -d)/site"
+          node skills/togetherness/scripts/scaffold.js "$out" --partner "Sam" --sender "Alex" --date "May 1" --message "hi"
+          sed -i 's/year: "2023"/year: "1999"/' "$out/js/data.js"
+          ! node skills/togetherness/scripts/check.js "$out"
