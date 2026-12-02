@@ -23,6 +23,10 @@ const SITE_DATA = {
     aboutSubtitle: "(that you probably wish I didn't)",
     futureTitle: "things I want to do with you",
     futureSub: "not a list of plans. just things I think about when I think about us.",
+    playTitle: "a couple of games",
+    playSub: "no prizes. just bragging rights.",
+    quizTitle: "how well do you know me?",
+    matchTitle: "memory match",
     closingDate: "{{OCCASION_DATE}}",
     closingMessage: "{{OCCASION_MESSAGE}},<br>{{PARTNER}}",
     closingSignoff: "with love, always — {{SENDER}}"
@@ -146,5 +150,52 @@ const SITE_DATA = {
     { type: "photo", src: "", alt: "" },
     { type: "photo", src: "", alt: "" },
     { type: "photo", src: "", alt: "" }
-  ]
+  ],
+
+  // ---------------------------------------------------------
+  // GAMES (optional). Remove a game, or set games: null, to hide it.
+  // Plain text only here (no HTML). Use REAL facts about the two of you.
+  // ---------------------------------------------------------
+  games: {
+    // answer = index (starting at 0) of the correct option.
+    // reveal = optional short line shown after answering (the story behind it).
+    quiz: {
+      questions: [
+        {
+          q: "Placeholder — where did we have our first date?",
+          options: ["Option A", "Option B", "Option C"],
+          answer: 0,
+          reveal: "Placeholder — a sweet or funny detail about the answer."
+        },
+        {
+          q: "Placeholder — what is my go-to order?",
+          options: ["Option A", "Option B", "Option C", "Option D"],
+          answer: 1,
+          reveal: "Placeholder."
+        },
+        {
+          q: "Placeholder — what did I say the first time I saw you?",
+          options: ["Option A", "Option B", "Option C"],
+          answer: 2,
+          reveal: "Placeholder."
+        }
+      ],
+      // Shown at the end. {score} and {total} are filled in.
+      results: {
+        low: "Placeholder — {score}/{total}. A gentle roast. We have some catching up to do.",
+        mid: "Placeholder — {score}/{total}. Not bad at all.",
+        high: "Placeholder — {score}/{total}. You really do know me."
+      }
+    },
+
+    // Pairs of cards. Each pair uses a photo (src) OR a short label/emoji (label).
+    // 6 pairs is a good size on a phone. Photos should be small (under 300 KB).
+    match: {
+      pairs: [
+        { label: "☕" }, { label: "🎬" }, { label: "✈️" },
+        { label: "🌧️" }, { label: "🍜" }, { label: "🎶" }
+      ],
+      win: "Placeholder — all matched. Of course you did."
+    }
+  }
 };

@@ -21,6 +21,7 @@
   <a href="#us" class="nav-pill" data-section="us">us</a>
   <a href="#you" class="nav-pill" data-section="you">you</a>
   <a href="#next" class="nav-pill" data-section="next">next</a>
+  <a href="#play" class="nav-pill" data-section="play" data-games-only>play</a>
   <a href="#closing" class="nav-pill" data-section="closing" data-meta="navClosing">celebrate</a>
 </nav>
 
@@ -74,6 +75,24 @@
   </div>
 </section>
 
+<!-- ===================== GAMES (hidden automatically if SITE_DATA.games is empty) ===================== -->
+<section class="play" id="play" hidden>
+  <p class="section-label">act iv — play</p>
+  <h2 class="play-title" data-meta="playTitle">a couple of games</h2>
+  <p class="play-sub" data-meta="playSub">no prizes. just bragging rights.</p>
+
+  <div class="game" id="game-quiz" hidden>
+    <h3 class="game-title" data-meta="quizTitle">how well do you know me?</h3>
+    <div class="game-body" id="quiz-body" aria-live="polite"></div>
+  </div>
+
+  <div class="game" id="game-match" hidden>
+    <h3 class="game-title" data-meta="matchTitle">memory match</h3>
+    <p class="game-status" id="match-status" aria-live="polite"></p>
+    <div class="match-grid" id="match-grid"></div>
+  </div>
+</section>
+
 <!-- ===================== GALLERY (optional extra photos) ===================== -->
 <section class="gallery">
   <p class="section-label">a few more</p>
@@ -97,6 +116,7 @@
 
 <script src="js/data.js"></script>
 <script src="js/timeline.js"></script>
+<script src="js/games.js"></script>
 <script src="js/nav.js"></script>
 </body>
 </html>

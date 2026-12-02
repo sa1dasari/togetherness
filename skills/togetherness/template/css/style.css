@@ -468,3 +468,110 @@ img, video{ max-width: 100%; display: block; }
   cursor: pointer;
 }
 .lightbox-close:focus-visible{ outline: 2px solid var(--terracotta); }
+
+/* =========================================================
+   Games (Act IV)
+========================================================= */
+.play{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 72px 20px 24px;
+  text-align: center;
+}
+.play[hidden], .game[hidden]{ display: none; }
+.play-title{
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(26px, 6vw, 38px);
+  margin: 8px 0 6px;
+}
+.play-sub{ color: var(--brown-soft); margin: 0 0 32px; }
+
+.game{
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 18px 26px;
+  margin: 0 0 24px;
+  text-align: left;
+}
+.game-title{
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0 0 14px;
+  text-align: center;
+}
+.game-status{ text-align: center; color: var(--brown-soft); font-size: 14px; margin: 0 0 14px; min-height: 1.4em; }
+
+.game-btn{
+  display: block;
+  margin: 18px auto 0;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #fff;
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.game-btn:hover{ background: var(--terracotta-deep); }
+.game button:focus-visible{ outline: 3px solid var(--terracotta); outline-offset: 2px; }
+
+/* quiz */
+.quiz-progress{ font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 8px; }
+.quiz-q{ font-family: var(--font-serif); font-size: 19px; line-height: 1.4; margin: 0 0 16px; }
+.quiz-options{ display: grid; gap: 10px; }
+.quiz-option{
+  text-align: left;
+  padding: 13px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--brown-text);
+  font: 500 15px var(--font-sans);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.quiz-option:hover:not(:disabled){ border-color: var(--terracotta); }
+.quiz-option:disabled{ cursor: default; color: var(--brown-text); }
+.quiz-option.is-right{ background: #E3F0E4; border-color: #6BA573; }
+.quiz-option.is-wrong{ background: #F8E1DD; border-color: #C16A5E; }
+.quiz-reveal{ margin: 14px 0 0; color: var(--brown-soft); font-size: 15px; line-height: 1.5; min-height: 1.5em; }
+.quiz-score{ font-family: var(--font-serif); font-size: 44px; text-align: center; margin: 4px 0; color: var(--terracotta); }
+.quiz-result{ text-align: center; color: var(--brown-soft); line-height: 1.5; margin: 0; }
+
+/* match */
+.match-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.match-grid .game-btn{ grid-column: 1 / -1; }
+.match-card{
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 14px;
+  background: var(--blush);
+  background-image: linear-gradient(135deg, var(--blush), var(--terracotta));
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-size: 30px;
+  transition: transform .2s;
+}
+.match-card:active{ transform: scale(.96); }
+.match-face{
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream-deep);
+  opacity: 0;
+  transition: opacity .25s;
+}
+.match-face img{ width: 100%; height: 100%; object-fit: cover; }
+.match-card.is-open .match-face,
+.match-card.is-matched .match-face{ opacity: 1; }
+.match-card.is-matched{ box-shadow: 0 0 0 3px #6BA573 inset; }
