@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.2
+- README: add Usage (step by step, plus the two scripts) and Examples sections.
+
 ## 0.4.1
 - Refresh README images and demo GIF to show the chapters layout and the new games.
 
